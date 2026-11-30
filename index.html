@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Calculadora do Piso – Magistério RJ</title>
+  <meta name="description" content="Quanto o professor da rede estadual do RJ deveria receber com o piso nacional aplicado à carreira (STF, Temas 1218 e 1324).">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231d3557'/%3E%3Crect x='6' y='17' width='20' height='7' fill='%23ffe066'/%3E%3Ctext x='16' y='22' font-family='sans-serif' font-size='13' font-weight='700' text-anchor='middle' fill='%231d3557'%3ER$%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./estilo.css">
+  <script type="module" src="./src/app.js"></script>
+</head>
+<body>
+  <header class="topo">
+    <h1>Calculadora do Piso<br><span>Magistério Estadual RJ</span></h1>
+    <p>Quanto você deveria receber com o piso nacional aplicado à carreira (STF, Temas 1218 e 1324).</p>
+  </header>
+
+  <main class="grade">
+    <form id="formulario" class="formulario" novalidate>
+      <h2>Dados do seu contracheque</h2>
+
+      <div class="campo">
+        <label for="situacao">Situação</label>
+        <select id="situacao" name="situacao"></select>
+        <p class="dica">Quem tomou posse depois de 04/09/2013 contribui para a previdência só até o teto do INSS.</p>
+        <p class="erro" id="erro-situacao"></p>
+      </div>
+
+      <div class="campo">
+        <label for="cargo">Cargo</label>
+        <select id="cargo" name="cargo"></select>
+        <p class="dica">Campo "Cargo Efetivo". Em "30 HORAS EX 18 HORAS", a carga de origem é 18h e a atual é 30h.</p>
+        <p class="erro" id="erro-cargo"></p>
+      </div>
+
+      <div class="linha">
+        <div class="campo">
+          <label for="cargaOrigem">Carga de origem</label>
+          <select id="cargaOrigem" name="cargaOrigem"></select>
+          <p class="erro" id="erro-cargaOrigem"></p>
+        </div>
+        <div class="campo" id="bloco-cargaAtual">
+          <label for="cargaAtual">Carga atual</label>
+          <select id="cargaAtual" name="cargaAtual"></select>
+          <p class="erro" id="erro-cargaAtual"></p>
+        </div>
+        <div class="campo">
+          <label for="referencia">Referência</label>
+          <select id="referencia" name="referencia"></select>
+          <p class="erro" id="erro-referencia"></p>
+        </div>
+      </div>
+      <p class="dica">Referência: campo "Ref." do contracheque. D08 = referência 8.</p>
+
+      <div class="campo">
+        <label for="vencimentoAtual">Vencimento</label>
+        <input id="vencimentoAtual" name="vencimentoAtual" inputmode="decimal" autocomplete="off" placeholder="ex.: 3.122,73">
+        <p class="dica">Linha "0001 – VENCIMENTO".</p>
+        <p class="erro" id="erro-vencimentoAtual"></p>
+      </div>
+
+      <div class="campo">
+        <label for="percentualTrienio">Triênio (%)</label>
+        <input id="percentualTrienio" name="percentualTrienio" inputmode="decimal" autocomplete="off" placeholder="ex.: 40">
+        <p class="dica">Linha "0100 – TRIENIO", coluna Informações Adicionais (ex.: 40.00%). Digite 0 se não tiver.</p>
+        <p class="erro" id="erro-percentualTrienio"></p>
+      </div>
+
+      <div class="campo">
+        <label for="aq">Adicional de Qualificação (opcional)</label>
+        <input id="aq" name="aq" inputmode="decimal" autocomplete="off" placeholder="ex.: 649,99">
+        <p class="dica">Linha "1530 – ADICIONAL DE QUALIFICAÇÃO".</p>
+        <p class="erro" id="erro-aq"></p>
+      </div>
+
+      <div class="campo" id="bloco-auxilios">
+        <label for="auxilios">Auxílios (opcional)</label>
+        <input id="auxilios" name="auxilios" inputmode="decimal" autocomplete="off" placeholder="ex.: 774,00">
+        <p class="dica">Soma das linhas "0709 – AUXÍLIO TRANSPORTE" e "0725 – AUXÍLIO ALIMENTAÇÃO".</p>
+        <p class="erro" id="erro-auxilios"></p>
+      </div>
+    </form>
+
+    <section class="resultado" aria-live="polite">
+      <fieldset class="hipotese">
+        <legend>Aplicar o piso a partir da</legend>
+        <label><input type="radio" name="hipotese" value="ref1" checked> Referência 1</label>
+        <label><input type="radio" name="hipotese" value="ref3"> Referência 3</label>
+      </fieldset>
+
+      <div id="vazio" class="vazio">Preencha o vencimento e o triênio para ver a comparação.</div>
+
+      <div id="conteudo" hidden>
+        <div class="destaque">
+          <p>Diferença por mês</p>
+          <p class="valor"><mark id="dif-bruto"></mark> <span>bruto</span></p>
+          <p class="valor-secundario"><strong id="dif-liquido"></strong> líquido (estimado)</p>
+          <p id="sem-ganho" class="sem-ganho" hidden>Nesta hipótese, o piso não aumenta seu vencimento.</p>
+        </div>
+
+        <table class="tabela">
+          <thead>
+            <tr><th scope="col"></th><th scope="col">Hoje</th><th scope="col">Com o piso</th><th scope="col" class="col-dif">Diferença</th></tr>
+          </thead>
+          <tbody id="linhas"></tbody>
+        </table>
+
+        <details class="como">
+          <summary>Como foi calculado</summary>
+          <div id="explicacao"></div>
+          <p>A tabela estadual trata o Docente II de 22h como 20h (metade do 40h). Aqui usamos a proporção real das horas (55%), que é o mínimo previsto na Lei 11.738/2008, art. 2º, §3º.</p>
+          <p>O triênio é calculado sobre o vencimento mais a diferença de ampliação de jornada, como no contracheque. A Gratificação de Ampliação de Jornada (GAJ) não entra no cálculo.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <p><strong>Estimativa baseada na interpretação das leis citadas. Não é parecer jurídico.</strong></p>
+    <p>Nenhum dado digitado sai do seu aparelho.</p>
+    <p>IR estimado pela tabela oficial; pode diferir do contracheque. Não considera dependentes nem isenções por idade ou doença.</p>
+    <p id="ano-referencia"></p>
+    <h2>Fontes</h2>
+    <ul id="fontes"></ul>
+  </footer>
+</body>
+</html>
