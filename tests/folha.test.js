@@ -51,3 +51,21 @@ test('validarEntrada', () => {
   assert.ok(validarEntrada({ ...ENTRADA_REF, cargaOrigem: 16, cargaAtual: 30 }).cargaAtual);
   assert.deepEqual(validarEntrada({ ...ENTRADA_REF, situacao: 'aposentado', cargaAtual: 30 }), {});
 });
+
+test('validarEntrada acusa AQ e auxílios inválidos (não vira 0 em silêncio)', () => {
+  assert.ok(validarEntrada({ ...ENTRADA_REF, aq: null }).aq);
+  assert.ok(validarEntrada({ ...ENTRADA_REF, auxilios: null }).auxilios);
+  assert.deepEqual(validarEntrada({ ...ENTRADA_REF, situacao: 'aposentado', auxilios: null }), {});
+});
+
+test('validarEntrada acusa vencimento fora da faixa plausível', () => {
+  assert.ok(validarEntrada({ ...ENTRADA_REF, vencimentoAtual: 312273 }).vencimentoAtual);
+  assert.ok(validarEntrada({ ...ENTRADA_REF, vencimentoAtual: 3.12 }).vencimentoAtual);
+});
+
+test('validarEntrada acusa triênio fora de 0–100% ou digitado como fração', () => {
+  assert.ok(validarEntrada({ ...ENTRADA_REF, percentualTrienio: 0.004 }).percentualTrienio);
+  assert.ok(validarEntrada({ ...ENTRADA_REF, percentualTrienio: 4 }).percentualTrienio);
+  assert.deepEqual(validarEntrada({ ...ENTRADA_REF, percentualTrienio: 0 }), {});
+  assert.deepEqual(validarEntrada({ ...ENTRADA_REF, percentualTrienio: 0.05 }), {});
+});

@@ -13,7 +13,9 @@ function lerNumero(texto) {
   if (typeof texto !== 'string') return null;
   let t = texto.replace(/R\$|%|\s/g, '');
   if (t === '') return null;
-  if (t.includes(',')) {
+  if (t.includes(',') && t.includes('.') && t.lastIndexOf('.') > t.lastIndexOf(',')) {
+    t = t.replace(/,/g, ''); // formato americano: 3,122.73
+  } else if (t.includes(',')) {
     t = t.replace(/\./g, '').replace(',', '.');
   } else if (/^\d{1,3}(\.\d{3})+$/.test(t)) {
     t = t.replace(/\./g, '');

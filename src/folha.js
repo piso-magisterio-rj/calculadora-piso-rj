@@ -3,6 +3,10 @@ import { arred2 } from './formato.js';
 import { CARGOS, opcoesDoCargo, cargasAtuaisPermitidas, vencimentoComPiso, difAmpliacao } from './carreira.js';
 import { previdencia, irrf } from './descontos.js';
 
+// Faixa plausível do vencimento-base (linha 0001), para pegar erros de digitação.
+const VENCIMENTO_MIN = 500;
+const VENCIMENTO_MAX = 50000;
+
 // Aposentado: sem ampliação de jornada e sem auxílios.
 function normalizar(e) {
   if (e.situacao !== 'aposentado') return e;
@@ -18,12 +22,19 @@ export function validarEntrada(entrada) {
   if (!cargasOrigem.includes(e.cargaOrigem)) erros.cargaOrigem = 'Carga de origem não permitida';
   else if (!cargasAtuaisPermitidas(e.cargo, e.cargaOrigem).includes(e.cargaAtual))
     erros.cargaAtual = 'Carga atual não permitida';
+  // Atenção: em JS, null >= 0 é true; por isso o teste explícito de null.
   if (e.vencimentoAtual === null || !(e.vencimentoAtual > 0))
     erros.vencimentoAtual = 'Informe o vencimento do contracheque';
+  else if (e.vencimentoAtual < VENCIMENTO_MIN || e.vencimentoAtual > VENCIMENTO_MAX)
+    erros.vencimentoAtual = 'Confira o valor: use a linha 0001 – VENCIMENTO (ex.: 3.122,73)';
   if (e.percentualTrienio === null || !(e.percentualTrienio >= 0))
     erros.percentualTrienio = 'Informe o percentual de triênio (0 se não tiver)';
-  if (!(e.aq >= 0)) erros.aq = 'Valor inválido';
-  if (!(e.auxilios >= 0)) erros.auxilios = 'Valor inválido';
+  else if (e.percentualTrienio > 1)
+    erros.percentualTrienio = 'Use um percentual entre 0 e 100';
+  else if (e.percentualTrienio > 0 && e.percentualTrienio < 0.01)
+    erros.percentualTrienio = 'Digite o percentual inteiro (ex.: 40 para 40%)';
+  if (e.aq === null || !(e.aq >= 0)) erros.aq = 'Valor inválido';
+  if (e.auxilios === null || !(e.auxilios >= 0)) erros.auxilios = 'Valor inválido';
   return erros;
 }
 

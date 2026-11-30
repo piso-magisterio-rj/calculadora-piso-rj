@@ -24,3 +24,8 @@ test('formatarReais e arred2', () => {
   assert.equal(arred2(1.005), 1.01);
   assert.equal(arred2(2081.8166), 2081.82);
 });
+
+test('lerReais: quando há vírgula e ponto, o último é o decimal', () => {
+  assert.equal(lerReais('3,122.73'), 3122.73);
+  assert.equal(lerReais('1.234.567,89'), 1234567.89);
+});
