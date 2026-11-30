@@ -29,7 +29,7 @@
 
 ---
 
-### Tarefa 1: Estrutura do projeto, parâmetros e formatação
+### Task 1: Estrutura do projeto, parâmetros e formatação
 
 **Arquivos:**
 - Criar: `package.json`, `.gitignore`, `src/parametros.js`, `src/formato.js`
@@ -112,7 +112,7 @@
 
 ---
 
-### Tarefa 2: Regras da carreira
+### Task 2: Regras da carreira
 
 **Arquivos:**
 - Criar: `src/carreira.js`
@@ -167,7 +167,7 @@
 
 ---
 
-### Tarefa 3: Previdência e IRRF
+### Task 3: Previdência e IRRF
 
 **Arquivos:**
 - Criar: `src/descontos.js`
@@ -218,7 +218,7 @@
 
 ---
 
-### Tarefa 4: Montagem da folha e comparação dos cenários
+### Task 4: Montagem da folha e comparação dos cenários
 
 **Arquivos:**
 - Criar: `src/folha.js`
@@ -289,7 +289,7 @@
 
 ---
 
-### Tarefa 5: Página (formulário + resultado)
+### Task 5: Página (formulário + resultado)
 
 **Arquivos:**
 - Criar: `index.html`, `estilo.css`, `src/app.js`
@@ -352,7 +352,7 @@
 
 ---
 
-### Tarefa 6: README e publicação no GitHub Pages
+### Task 6: README e publicação no GitHub Pages
 
 **Arquivos:**
 - Criar: `README.md`
