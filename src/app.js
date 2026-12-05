@@ -183,4 +183,21 @@ function iniciar() {
   calcular();
 }
 
+// Aviso obrigatório: aparece ao abrir a página (uma vez por visita) e só fecha no botão.
+function iniciarAviso() {
+  const aviso = $('aviso');
+  if (typeof aviso.showModal !== 'function') { aviso.setAttribute('open', ''); return; }
+  const CHAVE = 'avisoLido';
+  const jaLeu = () => { try { return sessionStorage.getItem(CHAVE) === '1'; } catch { return false; } };
+  aviso.addEventListener('cancel', (ev) => ev.preventDefault()); // Esc não dispensa o aviso
+  $('aviso-ok').addEventListener('click', () => {
+    try { sessionStorage.setItem(CHAVE, '1'); } catch { /* sem armazenamento: o aviso reaparece na próxima visita */ }
+    aviso.close();
+  });
+  const abrir = () => { aviso.showModal(); aviso.scrollTop = 0; }; // o foco no botão rola até o fim; volta ao topo
+  $('aviso-reabrir').addEventListener('click', abrir);
+  if (!jaLeu()) abrir();
+}
+
 iniciar();
+iniciarAviso();

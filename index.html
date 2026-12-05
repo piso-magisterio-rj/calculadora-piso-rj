@@ -25,7 +25,7 @@
       <div class="campo">
         <label for="situacao">Situação</label>
         <select id="situacao" name="situacao"></select>
-        <p class="dica">Quem tomou posse depois de 04/09/2013 contribui para a previdência só até o teto do INSS. Esse cálculo ainda não foi conferido com contracheque real: se o seu desconto de previdência for diferente, o líquido também será. Aposentado: só com paridade. Aposentados sem paridade e pensionistas não são calculados por este site.</p>
+        <p class="dica">Quem tomou posse depois de 04/09/2013 contribui para a previdência só até o teto do INSS. Aposentado: só com paridade.</p>
         <p class="erro" id="erro-situacao"></p>
       </div>
 
@@ -118,7 +118,35 @@
     </section>
   </main>
 
+  <dialog id="aviso" class="aviso" aria-labelledby="aviso-titulo">
+    <h2 id="aviso-titulo">⚠️ Leia antes de usar a calculadora</h2>
+    <p>Esta calculadora é uma <strong>estimativa</strong>. Ela <strong>não é parecer jurídico</strong>, não é um site oficial do Governo do Estado e <strong>não garante que você vá receber</strong> os valores mostrados.</p>
+    <p>Este site é uma <strong>iniciativa pessoal e independente, sem ligação com nenhuma entidade</strong>. O autor <strong>não se responsabiliza juridicamente</strong> por decisões tomadas com base nos resultados, nem por diferenças em relação ao seu contracheque ou ao que vier a ser decidido pela Justiça ou pelo Estado.</p>
+
+    <h3>Como funciona</h3>
+    <ul>
+      <li>Aplica o piso nacional de 2026 (R$ 5.130,63, Portaria MEC nº 82/2026) à carreira estadual, com base na interpretação das leis e do julgamento do STF (Temas 1218 e 1324).</li>
+      <li>Mostra duas hipóteses: piso a partir da referência 1 ou da referência 3. <strong>Qual delas vale, e se algum valor será pago, não é decidido aqui.</strong> Quem decide é a Justiça e o Estado.</li>
+      <li>A conta aparece passo a passo, e você pode conferir cada linha.</li>
+    </ul>
+
+    <h3>Limites que você precisa saber</h3>
+    <ul>
+      <li>Não calcula atrasados e não inclui a GAJ.</li>
+      <li>O IR e o líquido são <strong>estimados</strong> e podem diferir do contracheque. Não consideram dependentes, nem isenção por idade ou doença.</li>
+      <li>Ampliação de jornada: só Docente I de 18h para 30h.</li>
+      <li>Aposentados: só com paridade. Aposentados sem paridade e pensionistas <strong>não</strong> são calculados.</li>
+      <li>Quem entrou depois de 04/09/2013 e os aposentados <strong>ainda não foram conferidos com contracheque real</strong>. Compare com o seu.</li>
+    </ul>
+
+    <p><strong>Privacidade:</strong> nada do que você digita sai do seu aparelho. Nenhum dado é guardado.</p>
+    <p>Para decisões sobre seus direitos, procure seu sindicato ou um advogado.</p>
+
+    <button type="button" id="aviso-ok">Li e entendi, continuar</button>
+  </dialog>
+
   <footer class="rodape">
+    <p><button type="button" id="aviso-reabrir" class="link">Ler novamente os avisos importantes</button></p>
     <p><strong>Estimativa baseada na interpretação das leis citadas. Não é parecer jurídico.</strong></p>
     <p>Nenhum dado digitado sai do seu aparelho.</p>
     <p>IR estimado pela tabela oficial; pode diferir do contracheque. Não considera dependentes nem isenções por idade ou doença.</p>
