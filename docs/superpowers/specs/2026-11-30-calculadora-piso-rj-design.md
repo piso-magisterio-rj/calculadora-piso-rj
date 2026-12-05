@@ -80,7 +80,7 @@ A tabela estadual é uma escala única: Docente II 22h, ref. 1 = base; cada refe
 
 | Cargo | Referências | Cargas possíveis |
 |---|---|---|
-| Professor Docente I | 3 a 9 | 16h, 18h (cargo de origem antigo), 30h, 40h (Ex-FAEP) |
+| Professor Docente I | 3 a 9 | 18h (cargo de origem antigo; quem era 16h foi migrado para 18h pelo Estado), 30h, 40h (Ex-FAEP) |
 | Professor Docente II | 1 a 9 | 22h, 40h (Ex-FAEP) |
 | Supervisor Escolar / Orientador Educacional / Inspetor Escolar | 3 a 9 | 25h |
 

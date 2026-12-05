@@ -48,7 +48,8 @@ test('validarEntrada', () => {
   assert.ok(validarEntrada({ ...ENTRADA_REF, vencimentoAtual: 0 }).vencimentoAtual);
   assert.ok(validarEntrada({ ...ENTRADA_REF, percentualTrienio: null }).percentualTrienio);
   assert.ok(validarEntrada({ ...ENTRADA_REF, referencia: 1 }).referencia);
-  assert.ok(validarEntrada({ ...ENTRADA_REF, cargaOrigem: 16, cargaAtual: 30 }).cargaAtual);
+  assert.ok(validarEntrada({ ...ENTRADA_REF, cargaOrigem: 40, cargaAtual: 30 }).cargaAtual);
+  assert.ok(validarEntrada({ ...ENTRADA_REF, cargaOrigem: 16, cargaAtual: 16 }).cargaOrigem);
   assert.deepEqual(validarEntrada({ ...ENTRADA_REF, situacao: 'aposentado', cargaAtual: 30 }), {});
 });
 

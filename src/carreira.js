@@ -3,7 +3,7 @@ import { arred2 } from './formato.js';
 
 // Lei RJ 6.834/2014, Anexo I: escala única de 12%; cargos diferem pela carga e pela referência inicial.
 export const CARGOS = Object.freeze({
-  docente1: Object.freeze({ nome: 'Professor Docente I', refMin: 3, refMax: 9, cargas: [16, 18, 30, 40] }),
+  docente1: Object.freeze({ nome: 'Professor Docente I', refMin: 3, refMax: 9, cargas: [18, 30, 40] }),
   docente2: Object.freeze({ nome: 'Professor Docente II', refMin: 1, refMax: 9, cargas: [22, 40] }),
   especialista: Object.freeze({
     nome: 'Supervisor Escolar / Orientador Educacional / Inspetor Escolar', refMin: 3, refMax: 9, cargas: [25],

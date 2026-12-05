@@ -36,6 +36,7 @@ test('opções por cargo', () => {
   assert.deepEqual(opcoesDoCargo('docente2').referencias, [1, 2, 3, 4, 5, 6, 7, 8, 9]);
   assert.deepEqual(opcoesDoCargo('especialista').cargasOrigem, [25]);
   assert.deepEqual(cargasAtuaisPermitidas('docente1', 18), [18, 30]);
-  assert.deepEqual(cargasAtuaisPermitidas('docente1', 16), [16]);
+  assert.deepEqual(opcoesDoCargo('docente1').cargasOrigem, [18, 30, 40]); // 16h foi migrada para 18h pelo Estado
+  assert.deepEqual(cargasAtuaisPermitidas('docente1', 40), [40]);
   assert.deepEqual(cargasAtuaisPermitidas('docente2', 22), [22]);
 });

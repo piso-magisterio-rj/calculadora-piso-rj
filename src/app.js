@@ -94,8 +94,12 @@ function explicar(entrada, folha, hipotese) {
       ? 'Hipótese "referência 3": o piso proporcional é o valor da referência 3, e cada referência acima soma 12%.'
       : 'Hipótese "referência 1": o piso proporcional é o valor da referência 1, e cada referência acima soma 12%.',
   ];
-  if (folha.dif > 0) linhas.push(`Ampliação ${entrada.cargaOrigem}h → ${entrada.cargaAtual}h: vencimento × (${entrada.cargaAtual}/${entrada.cargaOrigem} − 1) = ${formatarReais(folha.dif)}.`);
-  linhas.push(`Triênio: ${numeroBR(entrada.percentualTrienio * 100, 0)}% × (vencimento + ampliação) = ${formatarReais(folha.trienio)}.`);
+  if (folha.dif > 0) {
+    const extra = entrada.cargaAtual / entrada.cargaOrigem - 1;
+    linhas.push(`Ampliação ${entrada.cargaOrigem}h → ${entrada.cargaAtual}h: as ${entrada.cargaAtual - entrada.cargaOrigem} horas a mais são pagas em proporção ao vencimento. ${formatarReais(folha.vencimento)} × (${entrada.cargaAtual}/${entrada.cargaOrigem} − 1) = ${formatarReais(folha.vencimento)} × ${numeroBR(extra, 4)} = ${formatarReais(folha.dif)}.`);
+  }
+  const base = folha.dif > 0 ? `(${formatarReais(folha.vencimento)} + ${formatarReais(folha.dif)})` : formatarReais(folha.vencimento);
+  linhas.push(`Triênio: ${numeroBR(entrada.percentualTrienio * 100, 0)}% × ${base} = ${formatarReais(folha.trienio)}.`);
   linhas.push(`Previdência e IR recalculados sobre a nova base de ${formatarReais(folha.basePrevidencia)}.`);
   $('explicacao').replaceChildren(...linhas.map((t) => {
     const p = document.createElement('p');
